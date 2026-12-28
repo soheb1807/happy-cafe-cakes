@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-light: #f9e3de; /* Richer Blush Pink */
+  --color-brand-pastel: #f2c9c2; /* Deeper Dusty Rose Border/Pill */
+  --color-brand-pink: #d95f7a; /* Vibrant Rose Pink (Buttons) */
+  --color-brand-deep: #b03a56; /* Deep Berry Rose (Headings & Active Pills) */
+  --color-brand-dark: #1e1a2b; /* Deep Navy-Espresso (Strong Contrast) */
+  --color-brand-cream: #fcf5f0; /* Warm Peach-Cream Background */
+  --color-brand-gold: #c89b3c; /* Warm Antique Gold */
+
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Inter", "Plus Jakarta Sans", sans-serif;
+}
+
+body {
+  background-color: #fcf5f0;
+  color: #1e1a2b;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
