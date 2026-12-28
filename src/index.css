@@ -13,11 +13,26 @@
   --font-sans: "Inter", "Plus Jakarta Sans", sans-serif;
 }
 
+/* Mobile Edge-to-Edge Fix (Removes left/right white gap & horizontal jitter) */
+html,
+body,
+#root {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+  scroll-behavior: smooth;
+}
+
 body {
   background-color: #fcf5f0;
   color: #1e1a2b;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
+/* Hide scrollbars on horizontal carousels */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }

@@ -131,7 +131,7 @@ export default function Home() {
         : CAKES_DATA.filter((c) => c.category === activeTab).slice(0, 6);
 
   return (
-    <div className="w-full overflow-x-hidden bg-brand-cream relative">
+    <div className="w-full max-w-full overflow-x-hidden bg-brand-cream relative">
       {/* Top Scroll Progress Bar */}
       <motion.div
         style={{ scaleX }}
@@ -141,12 +141,12 @@ export default function Home() {
       {/* 1. Curved Pastel Preloader */}
       <Preloader />
 
-      {/* 2. Smooth Pastel Video Hero (Perfect Fit on Mobile & Desktop) */}
+      {/* 2. Smooth Pastel Video Hero (Edge-to-Edge Mobile & Desktop) */}
       <section
         ref={heroRef}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
-        className="relative h-[84svh] sm:h-[90vh] min-h-[520px] max-h-[860px] flex items-center justify-center overflow-hidden bg-brand-light [perspective:1200px]"
+        className="relative w-full h-[84svh] sm:h-[90vh] min-h-[520px] max-h-[860px] flex items-center justify-center overflow-hidden bg-brand-light [perspective:1200px]"
       >
         {/* Smooth Fade-In Strawberry Cake Video */}
         <motion.video
@@ -161,19 +161,19 @@ export default function Home() {
           animate={{ opacity: videoReady ? 1 : 0, scale: 1.03 }}
           transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
           poster="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=1600&q=80"
-          className="absolute inset-0 w-full h-full object-cover object-center will-change-transform"
+          className="absolute inset-0 w-full min-w-full h-full min-h-full object-cover object-center will-change-transform"
         >
           <source src="/videos/hero.mp4" type="video/mp4" />
         </motion.video>
 
-        {/* Warm Rose-Navy Overlay (Keeps Cake & Strawberries Visible + Text Crisp) */}
+        {/* Warm Rose-Navy Overlay */}
         <div className="absolute inset-0 bg-gradient-to-t from-brand-dark/75 via-brand-dark/28 to-brand-dark/20 pointer-events-none" />
 
         {/* Soft Pink Ambient Bottom Glow */}
         <motion.div
           animate={{ opacity: [0.3, 0.5, 0.3], scale: [1, 1.08, 1] }}
           transition={{ repeat: Infinity, duration: 5, ease: "easeInOut" }}
-          className="absolute -bottom-20 left-1/2 -translate-x-1/2 w-[300px] sm:w-[580px] h-[160px] sm:h-[240px] bg-brand-pink/40 blur-[90px] pointer-events-none"
+          className="absolute -bottom-20 left-1/2 -translate-x-1/2 w-[280px] sm:w-[580px] h-[160px] sm:h-[240px] bg-brand-pink/40 blur-[90px] pointer-events-none"
         />
 
         {/* Floating Glassy Desktop Badges */}
@@ -197,13 +197,13 @@ export default function Home() {
           </span>
         </motion.div>
 
-        {/* Center Hero Content (Staggered Entrance) */}
+        {/* Center Hero Content */}
         <motion.div
           style={{ y: textY, rotateX, rotateY, transformStyle: "preserve-3d" }}
           variants={heroStagger}
           initial="hidden"
           animate="visible"
-          className="relative z-10 text-center text-white px-5 max-w-4xl mx-auto"
+          className="relative z-10 w-full text-center text-white px-5 max-w-4xl mx-auto"
         >
           <motion.div
             variants={heroItem}
@@ -291,118 +291,120 @@ export default function Home() {
       <MarqueeStrip />
 
       {/* 4. Glassy Interactive Cake Boutique Grid */}
-      <section className="relative max-w-7xl mx-auto px-4 py-14 sm:py-20">
+      <section className="relative w-full overflow-hidden py-14 sm:py-20">
         <div className="absolute top-24 left-0 w-72 h-72 bg-brand-pink/20 rounded-full blur-[100px] pointer-events-none" />
         <div className="absolute bottom-10 right-0 w-80 h-80 bg-brand-pastel/60 rounded-full blur-[100px] pointer-events-none" />
 
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.25 }}
-          variants={fadeUp}
-          className="relative z-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6"
-        >
-          <div>
-            <span className="text-brand-deep text-[11px] font-semibold uppercase tracking-[0.2em]">
-              Freshly Baked Daily
-            </span>
-            <h2 className="font-serif text-3xl sm:text-5xl text-brand-dark mt-1.5 leading-tight">
-              Cakes loved{" "}
-              <span className="italic text-brand-deep">by many</span>
-            </h2>
-          </div>
-          <Link
-            to="/cakes"
-            className="inline-flex items-center gap-1.5 text-brand-deep font-semibold text-xs sm:text-sm hover:gap-2.5 transition-all"
+        <div className="relative z-10 max-w-7xl mx-auto px-4">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.25 }}
+            variants={fadeUp}
+            className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6"
           >
-            See All Cakes <ArrowRight size={15} />
-          </Link>
-        </motion.div>
-
-        {/* Glassy Swipeable Category Filter Pills */}
-        <div className="relative z-10 flex gap-2 overflow-x-auto pb-3 mb-6 no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0">
-          {QUICK_TABS.map((tab) => (
-            <button
-              key={tab}
-              onClick={() => setActiveTab(tab)}
-              className={`px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all shrink-0 backdrop-blur-md active:scale-95 ${
-                activeTab === tab
-                  ? "bg-brand-deep text-white shadow-lg shadow-brand-deep/25 border border-white/30"
-                  : "bg-white/65 text-brand-dark/80 border border-white/90 hover:bg-white shadow-sm"
-              }`}
+            <div>
+              <span className="text-brand-deep text-[11px] font-semibold uppercase tracking-[0.2em]">
+                Freshly Baked Daily
+              </span>
+              <h2 className="font-serif text-3xl sm:text-5xl text-brand-dark mt-1.5 leading-tight">
+                Cakes loved{" "}
+                <span className="italic text-brand-deep">by many</span>
+              </h2>
+            </div>
+            <Link
+              to="/cakes"
+              className="inline-flex items-center gap-1.5 text-brand-deep font-semibold text-xs sm:text-sm hover:gap-2.5 transition-all"
             >
-              {tab}
-            </button>
-          ))}
-        </div>
+              See All Cakes <ArrowRight size={15} />
+            </Link>
+          </motion.div>
 
-        {/* Glassy Animated Cake Cards (2-Col Mobile / 3-Col Desktop) */}
-        <div className="relative z-10 grid grid-cols-2 md:grid-cols-3 gap-3.5 sm:gap-6">
-          {filteredCakes.map((cake, idx) => {
-            const waText = encodeURIComponent(
-              `Hello ${BUSINESS_CONFIG.name}! I want to order *${cake.name}* (₹${cake.price}).`,
-            );
-            return (
-              <motion.div
-                key={cake.id}
-                custom={idx}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, amount: 0.12 }}
-                variants={cardReveal}
-                whileHover={{ y: -8, scale: 1.02 }}
-                transition={{ type: "spring", stiffness: 260, damping: 18 }}
-                className="group relative bg-white/65 backdrop-blur-xl rounded-2xl sm:rounded-3xl p-2 sm:p-3 border border-white/85 shadow-[0_8px_30px_rgb(244,115,146,0.12)] hover:shadow-[0_18px_40px_rgb(212,67,101,0.22)] transition-shadow flex flex-col overflow-hidden"
+          {/* Glassy Swipeable Category Filter Pills (No negative margin overflow) */}
+          <div className="flex gap-2 overflow-x-auto pb-3 mb-6 no-scrollbar">
+            {QUICK_TABS.map((tab) => (
+              <button
+                key={tab}
+                onClick={() => setActiveTab(tab)}
+                className={`px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all shrink-0 backdrop-blur-md active:scale-95 ${
+                  activeTab === tab
+                    ? "bg-brand-deep text-white shadow-lg shadow-brand-deep/25 border border-white/30"
+                    : "bg-white/65 text-brand-dark/80 border border-white/90 hover:bg-white shadow-sm"
+                }`}
               >
-                <div className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 bg-gradient-to-r from-transparent via-white/35 to-transparent" />
+                {tab}
+              </button>
+            ))}
+          </div>
 
-                <div
-                  onClick={() => setSelectedProduct(cake)}
-                  className="relative aspect-square rounded-xl sm:rounded-2xl overflow-hidden bg-brand-light/70 cursor-pointer"
+          {/* Glassy Animated Cake Cards (2-Col Mobile / 3-Col Desktop) */}
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-3.5 sm:gap-6">
+            {filteredCakes.map((cake, idx) => {
+              const waText = encodeURIComponent(
+                `Hello ${BUSINESS_CONFIG.name}! I want to order *${cake.name}* (₹${cake.price}).`,
+              );
+              return (
+                <motion.div
+                  key={cake.id}
+                  custom={idx}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{ once: true, amount: 0.12 }}
+                  variants={cardReveal}
+                  whileHover={{ y: -8, scale: 1.02 }}
+                  transition={{ type: "spring", stiffness: 260, damping: 18 }}
+                  className="group relative bg-white/65 backdrop-blur-xl rounded-2xl sm:rounded-3xl p-2 sm:p-3 border border-white/85 shadow-[0_8px_30px_rgb(244,115,146,0.12)] hover:shadow-[0_18px_40px_rgb(212,67,101,0.22)] transition-shadow flex flex-col overflow-hidden"
                 >
-                  <img
-                    src={cake.image}
-                    alt={cake.name}
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                  />
-                  {cake.bestseller && (
-                    <span className="absolute top-2 left-2 bg-brand-deep/90 backdrop-blur-md text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full shadow border border-white/25">
-                      Bestseller
-                    </span>
-                  )}
-                </div>
+                  <div className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 bg-gradient-to-r from-transparent via-white/35 to-transparent" />
 
-                <div className="pt-2.5 sm:pt-3.5 px-1 flex-1 flex flex-col">
-                  <h3 className="font-serif text-sm sm:text-lg font-bold text-brand-dark line-clamp-1">
-                    {cake.name}
-                  </h3>
-                  <p className="text-brand-deep font-bold text-sm sm:text-lg mt-0.5">
-                    ₹{cake.price}
-                  </p>
-
-                  <div className="flex gap-1.5 sm:gap-2 mt-auto pt-2.5">
-                    <motion.button
-                      whileTap={{ scale: 0.92 }}
-                      onClick={() => addToCart(cake)}
-                      className="flex-1 bg-brand-pink hover:bg-brand-deep text-white text-[11px] sm:text-xs font-semibold py-2 sm:py-2.5 rounded-xl flex items-center justify-center gap-1 transition shadow-sm"
-                    >
-                      <ShoppingBag size={13} /> Add
-                    </motion.button>
-                    <motion.a
-                      whileTap={{ scale: 0.92 }}
-                      href={`${BUSINESS_CONFIG.whatsappLink}?text=${waText}`}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="p-2 sm:p-2.5 bg-green-500 hover:bg-green-600 text-white rounded-xl transition shrink-0 shadow-sm"
-                      title="Order on WhatsApp"
-                    >
-                      <MessageCircle size={15} />
-                    </motion.a>
+                  <div
+                    onClick={() => setSelectedProduct(cake)}
+                    className="relative aspect-square rounded-xl sm:rounded-2xl overflow-hidden bg-brand-light/70 cursor-pointer"
+                  >
+                    <img
+                      src={cake.image}
+                      alt={cake.name}
+                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                    />
+                    {cake.bestseller && (
+                      <span className="absolute top-2 left-2 bg-brand-deep/90 backdrop-blur-md text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full shadow border border-white/25">
+                        Bestseller
+                      </span>
+                    )}
                   </div>
-                </div>
-              </motion.div>
-            );
-          })}
+
+                  <div className="pt-2.5 sm:pt-3.5 px-1 flex-1 flex flex-col">
+                    <h3 className="font-serif text-sm sm:text-lg font-bold text-brand-dark line-clamp-1">
+                      {cake.name}
+                    </h3>
+                    <p className="text-brand-deep font-bold text-sm sm:text-lg mt-0.5">
+                      ₹{cake.price}
+                    </p>
+
+                    <div className="flex gap-1.5 sm:gap-2 mt-auto pt-2.5">
+                      <motion.button
+                        whileTap={{ scale: 0.92 }}
+                        onClick={() => addToCart(cake)}
+                        className="flex-1 bg-brand-pink hover:bg-brand-deep text-white text-[11px] sm:text-xs font-semibold py-2 sm:py-2.5 rounded-xl flex items-center justify-center gap-1 transition shadow-sm"
+                      >
+                        <ShoppingBag size={13} /> Add
+                      </motion.button>
+                      <motion.a
+                        whileTap={{ scale: 0.92 }}
+                        href={`${BUSINESS_CONFIG.whatsappLink}?text=${waText}`}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="p-2 sm:p-2.5 bg-green-500 hover:bg-green-600 text-white rounded-xl transition shrink-0 shadow-sm"
+                        title="Order on WhatsApp"
+                      >
+                        <MessageCircle size={15} />
+                      </motion.a>
+                    </div>
+                  </div>
+                </motion.div>
+              );
+            })}
+          </div>
         </div>
       </section>
 
@@ -425,7 +427,7 @@ export default function Home() {
       <SignatureSplitSection />
 
       {/* 8. Glassy Cafe Specials (Mobile Swipe / Desktop Grid) */}
-      <section className="relative bg-gradient-to-br from-brand-light/80 via-white/50 to-brand-pastel/40 py-14 sm:py-20 border-y border-white/80 overflow-hidden">
+      <section className="relative w-full bg-gradient-to-br from-brand-light/80 via-white/50 to-brand-pastel/40 py-14 sm:py-20 border-y border-white/80 overflow-hidden">
         <div className="absolute -top-20 right-10 w-72 h-72 bg-brand-pink/20 rounded-full blur-[100px] pointer-events-none" />
 
         <div className="relative z-10 max-w-7xl mx-auto px-4">
@@ -452,7 +454,7 @@ export default function Home() {
             </Link>
           </motion.div>
 
-          <div className="flex overflow-x-auto sm:grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 pb-4 sm:pb-0 snap-x snap-mandatory -mx-4 px-4 sm:mx-0 sm:px-0 no-scrollbar">
+          <div className="flex overflow-x-auto sm:grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 pb-4 sm:pb-0 snap-x snap-mandatory no-scrollbar">
             {CAFE_DATA.slice(0, 3).map((item, idx) => (
               <motion.div
                 key={item.id}
@@ -498,37 +500,43 @@ export default function Home() {
       </section>
 
       {/* 9. Glassy Google Rating Banner */}
-      <section className="relative max-w-4xl mx-auto px-4 py-14 sm:py-20 text-center">
+      <section className="relative w-full overflow-hidden py-14 sm:py-20 text-center">
         <div className="absolute inset-x-10 top-1/2 -translate-y-1/2 h-32 bg-brand-pink/25 blur-[90px] rounded-full pointer-events-none" />
 
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.3 }}
-          variants={fadeUp}
-          whileHover={{ y: -6, scale: 1.01 }}
-          className="relative z-10 bg-white/65 backdrop-blur-xl rounded-[2rem] p-7 sm:p-10 border border-white/85 shadow-[0_12px_40px_rgb(244,115,146,0.16)]"
-        >
-          <div className="flex justify-center gap-1.5 text-brand-gold mb-3">
-            {[...Array(5)].map((_, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, scale: 0, rotate: -15 }}
-                whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.08, type: "spring", stiffness: 220 }}
-              >
-                <Star fill="currentColor" size={24} />
-              </motion.div>
-            ))}
-          </div>
-          <h3 className="font-serif text-2xl sm:text-4xl font-bold text-brand-dark">
-            {BUSINESS_CONFIG.rating}/5 Google Rating
-          </h3>
-          <p className="text-brand-dark/70 mt-2 text-xs sm:text-base">
-            Based on {BUSINESS_CONFIG.reviewCount} Google Reviews in Nipani
-          </p>
-        </motion.div>
+        <div className="relative z-10 max-w-4xl mx-auto px-4">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.3 }}
+            variants={fadeUp}
+            whileHover={{ y: -6, scale: 1.01 }}
+            className="bg-white/65 backdrop-blur-xl rounded-[2rem] p-7 sm:p-10 border border-white/85 shadow-[0_12px_40px_rgb(244,115,146,0.16)]"
+          >
+            <div className="flex justify-center gap-1.5 text-brand-gold mb-3">
+              {[...Array(5)].map((_, i) => (
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, scale: 0, rotate: -15 }}
+                  whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
+                  viewport={{ once: true }}
+                  transition={{
+                    delay: i * 0.08,
+                    type: "spring",
+                    stiffness: 220,
+                  }}
+                >
+                  <Star fill="currentColor" size={24} />
+                </motion.div>
+              ))}
+            </div>
+            <h3 className="font-serif text-2xl sm:text-4xl font-bold text-brand-dark">
+              {BUSINESS_CONFIG.rating}/5 Google Rating
+            </h3>
+            <p className="text-brand-dark/70 mt-2 text-xs sm:text-base">
+              Based on {BUSINESS_CONFIG.reviewCount} Google Reviews in Nipani
+            </p>
+          </motion.div>
+        </div>
       </section>
 
       {/* 10. Create Your Dream Cake CTA */}
